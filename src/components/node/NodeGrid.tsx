@@ -1,3 +1,4 @@
+import { summarizeOverviewTraffic } from "@/utils/overviewTraffic";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -1056,6 +1057,7 @@ export function NodeGrid() {
 
     return {
       totalNodes: visibleNodes.length,
+      trafficUsage: summarizeOverviewTraffic(visibleNodes.map(node => getNodeMetricsSnapshot(node.uuid))),
       onlineNodes,
       offlineNodes,
       trafficUp,
