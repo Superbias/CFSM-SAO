@@ -26,6 +26,7 @@ import { type CarrierLossSummary, getLossTier } from "@/utils/carrierLoss";
 import { CURRENCY_SYMBOLS, convertCnyToTargetCurrency, type CostTargetCurrency } from "@/utils/cost";
 
 export interface OverviewData {
+  trafficUsage?: ReturnType<typeof import("@/utils/overviewTraffic").summarizeOverviewTraffic>;
   totalNodes?: number;
   onlineNodes?: number;
   offlineNodes?: number;
@@ -84,6 +85,7 @@ export const OVERVIEW_CARD_TITLES: Record<OverviewCardId, string> = {
   asset: "资产总值",
   nodes: "节点在线",
   bandwidth: "实时带宽",
+  traffic: "流量使用",
   swap: "虚拟内存",
   process: "活跃进程",
   cores: "计算核心",
@@ -496,6 +498,29 @@ export const OverviewStatCard: React.FC<OverviewStatCardProps> = ({
           </div>
         </div>
       );
+
+    case "traffic": {
+      const usage = overview?.trafficUsage;
+      const cycle = usage?.cycle == null ? "—" : formatBytes(usage.cycle);
+      const total = usage?.total == null ? "—" : formatBytes(usage.total);
+      return (
+        <div key="traffic" data-metric="traffic" {...cardProps}>
+          <div className="mao-stat-head"><div className="mao-stat-title-wrap">
+            <StatMetricIcon metric="traffic" icon={Network} />
+            <span className="mao-stat-label">流量使用</span>
+          </div></div>
+          <div className="mao-stat-body"><div className="mao-stat-main">
+            <div className="mao-stat-value" title={`按各节点月度重置周期汇总上行＋下行；有效数据 ${usage?.cycleNodes ?? 0}/${usage?.nodes ?? 0} 台`}>
+              <span className="mao-stat-unit">本周期 </span>{cycle}
+            </div>
+            <div className="mao-stat-footer"><span className="mao-stat-caption"
+              title={`当前节点探针生命周期内的上行＋下行累计；有效数据 ${usage?.totalNodes ?? 0}/${usage?.nodes ?? 0} 台`}>
+              累计 {total}{usage && (usage.cycleNodes < usage.nodes || usage.totalNodes < usage.nodes) ? " · 部分数据" : ""}
+            </span></div>
+          </div><div className="mao-stat-visual" aria-hidden="true"><Network size={36} className="text-(--text-muted)" /></div></div>
+        </div>
+      );
+    }
 
     case "bandwidth":
       return (
