@@ -26,7 +26,7 @@ export type OverviewCardPoolDraft = {
 
 const OVERVIEW_CARD_LABELS: Record<string, string> = {
   nodes: "节点在线",
-  traffic: "今日流量",
+  traffic: "流量使用",
   cpu: "平均 CPU",
   ram: "内存分配",
   disk: "系统磁盘",
