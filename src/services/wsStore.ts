@@ -55,6 +55,8 @@ export interface HomeNodeSummary {
   hidden: boolean;
   weight: number;
   online: boolean | null;
+  totalUp?: number;
+  totalDown?: number;
   trafficUp: number;
   trafficDown: number;
   netUp: number;
@@ -1588,7 +1590,7 @@ export function getHomeNodeSummariesSnapshot(): HomeNodeSummary[] {
   if (homeNodeSummariesSnapshotVersion === storeVersion) return homeNodeSummariesSnapshot;
 
   const next = state.order
-    .map((uuid) => {
+    .map((uuid): HomeNodeSummary | null => {
       const meta = state.metaByUuid[uuid];
       if (!meta) return null;
       const metrics = state.metricsByUuid[uuid];
@@ -1608,6 +1610,8 @@ export function getHomeNodeSummariesSnapshot(): HomeNodeSummary[] {
         online,
         // 首页总览与排序看的是"累计流量"，用探针生命周期的总量；
         // 按周期重置的配额进度另用 trafficUpMonthly / trafficDownMonthly。
+        totalUp: metrics?.totalUp,
+        totalDown: metrics?.totalDown,
         trafficUp: metrics?.trafficUp ?? 0,
         trafficDown: metrics?.trafficDown ?? 0,
         netUp: realtimeNetUp,
@@ -1635,6 +1639,8 @@ export function getHomeNodeSummariesSnapshot(): HomeNodeSummary[] {
         prev.hidden === item.hidden &&
         prev.weight === item.weight &&
         prev.online === item.online &&
+        prev.totalUp === item.totalUp &&
+        prev.totalDown === item.totalDown &&
         prev.trafficUp === item.trafficUp &&
         prev.trafficDown === item.trafficDown &&
         prev.netUp === item.netUp &&
