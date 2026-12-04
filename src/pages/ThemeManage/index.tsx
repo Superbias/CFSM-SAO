@@ -1,3 +1,4 @@
+import { summarizeOverviewTraffic } from "@/utils/overviewTraffic";
 import {
   useCallback,
   useEffect,
@@ -406,6 +407,7 @@ export function ThemeManage() {
 
     return {
       totalNodes,
+      trafficUsage: summarizeOverviewTraffic(allMeta.map(node => getNodeMetricsSnapshot(node.uuid))),
       onlineNodes,
       offlineNodes,
       trafficUp,
