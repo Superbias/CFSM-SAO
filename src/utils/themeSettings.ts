@@ -221,6 +221,7 @@ export const DEFAULT_OVERVIEW_CARDS: readonly OverviewCardId[] = [
 ] as const;
 
 export const ALL_OVERVIEW_CARD_IDS: readonly OverviewCardId[] = [
+  "traffic",
   "nodes",
   "asset",
   "cpu",
