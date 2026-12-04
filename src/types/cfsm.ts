@@ -516,6 +516,7 @@ export type OverviewCardId =
   | "asset"
   | "nodes"
   | "bandwidth"
+  | "traffic"
   | "swap"
   | "process"
   | "cores"
